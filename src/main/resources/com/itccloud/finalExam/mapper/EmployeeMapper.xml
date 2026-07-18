@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.itccloud.finalExam.mapper.EmployeeMapper">
+
+    <select id="getAllEmployees" resultType="com.itccloud.finalExam.model.Employee">
+        SELECT employee_id, first_name, last_name, email, department 
+        FROM employees
+    </select>
+
+    <select id="getEmployeeById" parameterType="int" resultType="com.itccloud.finalExam.model.Employee">
+        SELECT employee_id, first_name, last_name, email, department 
+        FROM employees 
+        WHERE employee_id = #{employee_id}
+    </select>
+
+    <insert id="insertEmployee" parameterType="com.itccloud.finalExam.model.Employee" useGeneratedKeys="true" keyProperty="employee_id">
+        INSERT INTO employees (first_name, last_name, email, department)
+        VALUES (#{first_name}, #{last_name}, #{email}, #{department})
+    </insert>
+
+    <update id="updateEmployee" parameterType="com.itccloud.finalExam.model.Employee">
+        UPDATE employees
+        SET first_name = #{first_name},
+            last_name = #{last_name},
+            email = #{email},
+            department = #{department}
+        WHERE employee_id = #{employee_id}
+    </update>
+
+    <delete id="deleteEmployee" parameterType="int">
+        DELETE FROM employees WHERE employee_id = #{employee_id}
+    </delete>
+
+</mapper>

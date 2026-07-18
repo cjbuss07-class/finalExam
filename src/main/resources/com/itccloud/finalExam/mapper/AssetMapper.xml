@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.itccloud.finalExam.mapper.AssetMapper">
+
+    <select id="getAllAssets" resultType="com.itccloud.finalExam.model.Asset">
+        SELECT asset_id, asset_name, serial_number, status, employee_id 
+        FROM assets
+    </select>
+
+    <select id="getAssetById" parameterType="int" resultType="com.itccloud.finalExam.model.Asset">
+        SELECT asset_id, asset_name, serial_number, status, employee_id 
+        FROM assets 
+        WHERE asset_id = #{asset_id}
+    </select>
+
+    <insert id="insertAsset" parameterType="com.itccloud.finalExam.model.Asset" useGeneratedKeys="true" keyProperty="asset_id">
+        INSERT INTO assets (asset_name, serial_number, status, employee_id)
+        VALUES (#{asset_name}, #{serial_number}, #{status}, #{employee_id})
+    </insert>
+
+    <update id="updateAsset" parameterType="com.itccloud.finalExam.model.Asset">
+        UPDATE assets
+        SET asset_name = #{asset_name},
+            serial_number = #{serial_number},
+            status = #{status},
+            employee_id = #{employee_id}
+        WHERE asset_id = #{asset_id}
+    </update>
+
+    <delete id="deleteAsset" parameterType="int">
+        DELETE FROM assets WHERE asset_id = #{asset_id}
+    </delete>
+
+</mapper>
